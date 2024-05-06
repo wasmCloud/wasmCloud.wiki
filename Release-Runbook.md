@@ -8,6 +8,8 @@ This guide should serve as a runbook for maintainers who are preparing to releas
 We are experimenting [cargo smart-release](https://github.com/Byron/cargo-smart-release) as a tool to specify a crate to release and allow our usage of [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) and SeMVeR adherence to automatically bump, generate CHANGELOGs, and release all necessary crates. For now this process will be manually triggered and approved, though in the future a fully automated release should be possible with confidence in the workflow.
 
 ## Releasing a crate
-Crates should be released by navigating to the [smart-release Actions](https://github.com/wasmCloud/wasmCloud/actions) pane, triggering the workflow with the `workflow_dispatch` and selecting the crate you wish to release.
+Crates should be released by navigating to the [smart-release Actions](https://github.com/wasmCloud/wasmCloud/actions) pane, triggering the **wasmCloud** workflow with the `workflow_dispatch` and selecting the crate you wish to release.
 
-More instructions to follow
+![image](https://github.com/wasmCloud/wasmCloud/assets/12040685/cbf130bf-55d6-4f74-8fba-7faa44bdc900)
+
+To release a crate, select it from the dropdown list and leave the `[ ] release` box empty. The action will calculate the required necessary changes, update the CHANGELOGs, and open a pull request which can be checked, approved, and merged. After merging that PR, run the action again but with the `[ ] release` box checked, which may update CHANGELOG entries and will publish tags and crates that need to be published. Finally, `smart-release` will create a GitHub release for the desired crate including the full changelog.
