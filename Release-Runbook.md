@@ -13,3 +13,12 @@ Crates should be released by navigating to the [smart-release Actions](https://g
 ![image](https://github.com/wasmCloud/wasmCloud/assets/12040685/cbf130bf-55d6-4f74-8fba-7faa44bdc900)
 
 To release a crate, select it from the dropdown list and leave the `[ ] do-release` box empty. The action will calculate the required necessary changes, update the CHANGELOGs, and open a pull request which can be checked, approved, and merged. After merging that PR, run the action again but with the `[ ] do-release` box checked, which won't update CHANGELOG entries and will publish tags and crates that need to be published. Finally, `smart-release` will create a GitHub release for the desired crate including the full changelog.
+
+To summarize:
+1. Navigate to the [wasmcloud workflow](https://github.com/wasmCloud/wasmCloud/actions/workflows/wasmcloud.yml) and run the workflow manually, selecting the crate to release and leaving the box **unchecked**
+1. Watch for the incoming PR, which should be created in 2-3 minutes
+1. (Temporary) Checkout that branch, run a `git rebase HEAD~2 --signoff` to sign off the commit, and then `git push --force-with-lease` to sign off the smart-release commit
+1. Validate that crates are properly being changed, CHANGELOGs are generated, and nothing is wrong (e.g. bumping control-interface to v2.0.0 for a backwards-compatible new feature)
+1. Approve and merge the PR
+1. Navigate to the [wasmcloud workflow](https://github.com/wasmCloud/wasmCloud/actions/workflows/wasmcloud.yml) and run the workflow manually, selecting the crate to release and **check** the box to trigger the release
+1. Watch for your crates to release and tags to create
