@@ -22,3 +22,5 @@ To summarize:
 1. Approve and merge the PR
 1. Navigate to the [wasmcloud workflow](https://github.com/wasmCloud/wasmCloud/actions/workflows/wasmcloud.yml) and run the workflow manually, selecting the crate to release and **check** the box to trigger the release
 1. Watch for your crates to release and tags to create
+
+When releasing `wash-cli`, ensure you approve and merge the PRs in the [homebrew](https://github.com/wasmCloud/homebrew-wasmcloud) and [chocolatey](https://github.com/wasmCloud/chocolatey-wash) repositories. This might require signing off the commit in order to kick off the release actions.
